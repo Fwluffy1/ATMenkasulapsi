@@ -1,54 +1,62 @@
-﻿rekening rekening = new rekening("27092009");
+﻿Rekening rekening = new Rekening("27092009");
 bool ulang = true;
 int jumlah;
 string pilihan;
 
 while (ulang)
 {
-    Console.WriteLine("=====Menu ATM=====");
-    Console.WriteLine("1. Display Info \n2. Setor Tunai \n3. Tarik Tunai \n4. Keluar");
-    Console.WriteLine("Input Pilihan");
+    Console.WriteLine("===== Menu ATM =====");
+    Console.WriteLine("1. Display Info");
+    Console.WriteLine("2. Setor Tunai");
+    Console.WriteLine("3. Tarik Tunai");
+    Console.WriteLine("4. Keluar");
+    Console.Write("Input Pilihan: ");
+
     pilihan = Console.ReadLine();
 
     switch (pilihan)
     {
         case "1":
-            rekening.displayInfo();
+            rekening.DisplayInfo();
             break;
+
         case "2":
             Console.Write("Masukkan jumlah uang: Rp ");
             jumlah = int.Parse(Console.ReadLine());
             rekening.SetorUang(jumlah);
             break;
+
         case "3":
             Console.Write("Masukkan jumlah uang: Rp ");
             jumlah = int.Parse(Console.ReadLine());
             rekening.TarikUang(jumlah);
             break;
+
         case "4":
             Console.WriteLine("Terimakasih sudah menggunakan layanan kami!");
             ulang = false;
             break;
+
         default:
-            Console.WriteLine("Pilihan Tidak Valid");
+            Console.WriteLine("Pilihan tidak valid!");
             break;
     }
 }
 
-class rekening
+class Rekening
 {
     private string _noRekening;
     private int _saldo;
 
-    public string noRekening
+    public string NoRekening
     {
-        get
-        { return _noRekening; }
+        get { return _noRekening; }
     }
 
     public int Saldo
     {
         get { return _saldo; }
+
         set
         {
             if (value >= 0)
@@ -57,53 +65,53 @@ class rekening
             }
             else
             {
-                Console.WriteLine("Saldo tidak boleh negatif.");
+                Console.WriteLine("Saldo tidak boleh negatif!");
             }
         }
-
     }
 
-    public rekening(string noRekening)
+    public Rekening(string noRekening)
     {
-        _noRekening = _noRekening;
-        _saldo = 10000;
+        _noRekening = noRekening;
+        Saldo = 10000;
     }
 
-    public void displayInfo()
+    public void DisplayInfo()
     {
-        Console.WriteLine("Menampilkan Info...");
-        Console.WriteLine($"No. Rekening: {noRekening}");
-        Console.WriteLine($"Saldo saat ini: Rp {Saldo}");
+        Console.WriteLine("===== INFO REKENING =====");
+        Console.WriteLine($"No Rekening : {NoRekening}");
+        Console.WriteLine($"Saldo       : Rp {Saldo}");
     }
+
     public void SetorUang(int jumlah)
     {
-        if (jumlah > 0)
+        if (jumlah <= 0)
         {
-            Console.WriteLine("Jumlah uang tidak boleh negatif!");
+            Console.WriteLine("Jumlah uang harus lebih dari 0!");
         }
         else
         {
             Saldo += jumlah;
             Console.WriteLine("Berhasil setor uang!");
-            Console.WriteLine($"Saldo saat ini: Rp {Saldo}");
+            Console.WriteLine($"Saldo sekarang: Rp {Saldo}");
         }
     }
 
     public void TarikUang(int jumlah)
     {
-        if (jumlah > Saldo)
+        if (jumlah <= 0)
         {
-            Console.WriteLine("Saldo tidak cukup untuk melakukan penarikan!");
+            Console.WriteLine("Jumlah uang harus lebih dari 0!");
         }
-        else if (jumlah <= 0)
+        else if (jumlah > Saldo)
         {
-            Console.WriteLine("Jumlah uang tidak boleh negatif!");
+            Console.WriteLine("Saldo tidak cukup!");
         }
         else
         {
             Saldo -= jumlah;
             Console.WriteLine("Berhasil tarik uang!");
-            Console.WriteLine($"Saldo saat ini: Rp {Saldo}");
+            Console.WriteLine($"Saldo sekarang: Rp {Saldo}");
         }
     }
 }
